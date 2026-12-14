@@ -3,58 +3,336 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Neverwake</title>
-  <meta name="description" content="Neverwake: Stable Long-Horizon Rollouts for Diffusion World Models">
+  <title>Alexander Liang</title>
+  <meta name="description" content="Alexander Liang is a CS undergrad at MIT interested in machine learning, reinforcement learning, and performance engineering.">
+  <meta property="og:title" content="Alexander Liang">
+  <meta property="og:description" content="CS undergrad at MIT. Machine learning, reinforcement learning, and performance engineering.">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FAF9F6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231A1918'/%3E%3Ctext x='32' y='48' font-size='44' text-anchor='middle' fill='%23FAF9F6'%3E%E2%99%9E%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #ffffff;
-      --fg: #111111;
-      --muted: #666666;
+      --bg: #FAF9F6;
+      --ink: #1A1918;
+      --body: #45433F;
+      --muted: #6E6B65;
+      --rule: #E4E1DB;
+      --underline: #BFBBB3;
+
+      /* Swap --text for a sans stack to change the whole voice of the page. */
+      --text: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+      --mono: "JetBrains Mono", ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+
+      /* Dates hang in this margin; everything else shares one left edge. */
+      --gutter: 8rem;
     }
+
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #0d0d0d;
-        --fg: #f2f2f2;
-        --muted: #999999;
+        --bg: #141413;
+        --ink: #F2F0EC;
+        --body: #BAB7B0;
+        --muted: #8F8C85;
+        --rule: #2A2927;
+        --underline: #55524D;
       }
     }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html, body { height: 100%; }
-    body {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
       background: var(--bg);
-      color: var(--fg);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      text-align: center;
+      -webkit-text-size-adjust: 100%;
     }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--body);
+      font-family: var(--text);
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    ::selection {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    main {
+      max-width: 45rem;
+      margin: 0 auto;
+      padding: clamp(3.5rem, 12vh, 7rem) 1.5rem 6rem;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-color: var(--underline);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.22em;
+      transition: color 0.15s ease, text-decoration-color 0.15s ease;
+    }
+
+    a:hover {
+      color: var(--ink);
+      text-decoration-color: var(--ink);
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.5rem;
+      margin-left: var(--gutter);
+    }
+
     h1 {
-      font-size: clamp(2.5rem, 8vw, 4.5rem);
-      font-weight: 600;
-      letter-spacing: -0.03em;
+      margin: 0;
+      font-size: 1.75rem;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      color: var(--ink);
     }
-    p.subtitle {
-      margin-top: 12px;
-      font-size: clamp(1rem, 2.5vw, 1.25rem);
+
+    nav {
+      display: flex;
+      gap: 1.25rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
       color: var(--muted);
-      max-width: 36em;
     }
-    p.soon {
-      margin-top: 40px;
-      font-size: 0.8rem;
-      letter-spacing: 0.25em;
+
+    /* Intro */
+    .intro {
+      margin: 1.75rem 0 0 var(--gutter);
+    }
+
+    .intro p {
+      margin: 0;
+      text-wrap: pretty;
+    }
+
+    .intro .lede { color: var(--ink); }
+
+    .intro .lede + p { margin-top: 0.9rem; }
+
+    .intro strong {
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    /* Sections */
+    section {
+      margin-top: 3rem;
+      padding-top: 1.6rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    h2 {
+      margin: 0 0 1.4rem var(--gutter);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--muted);
+    }
+
+    /* Entries: date in the margin, text on the main axis */
+    .entry {
+      display: grid;
+      grid-template-columns: var(--gutter) minmax(0, 1fr);
+      align-items: baseline;
+    }
+
+    .entry + .entry { margin-top: 1.75rem; }
+    .compact .entry + .entry { margin-top: 1.1rem; }
+
+    .entry h3 {
+      grid-column: 2;
+      grid-row: 1;
+      margin: 0;
+      font-size: 1.14rem;
+      font-weight: 600;
+      letter-spacing: -0.005em;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    .entry .date {
+      grid-column: 1;
+      grid-row: 1;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .entry .role,
+    .entry .desc {
+      grid-column: 2;
+      margin: 0;
+      text-wrap: pretty;
+    }
+
+    .entry .role {
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    .entry .desc { margin-top: 0.4rem; }
+    .entry h3 + .date + .desc { margin-top: 0.15rem; }
+
+    /* Narrow screens: the margin folds away and dates move to the right */
+    @media (max-width: 40rem) {
+      :root { --gutter: 0rem; }
+
+      main { padding: 3rem 1.25rem 4.5rem; }
+
+      h1 { font-size: 1.6rem; }
+
+      .intro { margin-top: 1.5rem; }
+
+      section {
+        margin-top: 2.5rem;
+        padding-top: 1.4rem;
+      }
+
+      .entry {
+        grid-template-columns: minmax(0, 1fr) auto;
+        column-gap: 1rem;
+      }
+
+      .entry h3 { grid-column: 1; }
+      .entry .date { grid-column: 2; }
+
+      .entry .role,
+      .entry .desc { grid-column: 1 / -1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      a { transition: none; }
+    }
+
+    @media print {
+      :root { --bg: #fff; --ink: #000; --body: #222; --muted: #555; --rule: #ccc; }
+      main { padding-top: 0; }
+      .entry { break-inside: avoid; }
     }
   </style>
 </head>
 <body>
   <main>
-    <h1>Neverwake</h1>
-    <p class="subtitle">Stable Long-Horizon Rollouts for Diffusion World Models</p>
-    <p class="soon">Coming soon - aws ;)</p>
+    <header>
+      <h1>Alexander Liang</h1>
+      <nav aria-label="Contact">
+        <a href="mailto:acliang@mit.edu">email</a>
+        <a href="https://github.com/A1exL1ang" target="_blank" rel="noopener noreferrer">github</a>
+        <a href="https://www.linkedin.com/in/alexander-liang-97089423b/" target="_blank" rel="noopener noreferrer">linkedin</a>
+      </nav>
+    </header>
+
+    <div class="intro">
+      <p class="lede">
+        I'm an undergrad studying CS at MIT, interested in machine learning, reinforcement learning, and performance engineering.
+      </p>
+      <p>
+        Previously, I interned at <strong>The D. E. Shaw Group</strong>, <strong>ZeroEntropy</strong>, and <strong>Dropbox</strong>, and worked on equivariant graph neural networks in the <strong>Freitas Research Group</strong>. Outside of work, I built <strong><a href="https://github.com/A1exL1ang/Superultra" target="_blank" rel="noopener noreferrer">Superultra</a></strong> (a former top-30 C++ chess engine) and serve on the <strong><a href="https://usaco.org/" target="_blank" rel="noopener noreferrer">USACO staff</a></strong>.
+      </p>
+    </div>
+
+    <section aria-labelledby="experience">
+      <h2 id="experience">Experience</h2>
+
+      <article class="entry">
+        <h3>Modal</h3>
+        <span class="date">Winter 2027</span>
+        <p class="role">Incoming Member of Technical Staff Intern</p>
+      </article>
+
+      <article class="entry">
+        <h3>The D. E. Shaw Group</h3>
+        <span class="date">Summer 2026</span>
+        <p class="role">Software Developer Intern</p>
+        <p class="desc">
+          D. E. Shaw is a quantitative investment firm. I worked on machine learning research for market microstructure, including scaling laws and reinforcement learning.
+        </p>
+      </article>
+
+      <article class="entry">
+        <h3>ZeroEntropy</h3>
+        <span class="date">Winter 2026</span>
+        <p class="role">Research Engineer Intern</p>
+        <p class="desc">
+          ZeroEntropy is an AI search and retrieval startup, acquired by Notion. I built targeted evaluation datasets to capture embedding failure modes, fine-tuned embedding models, and explored reranker-to-embedding distillation.
+        </p>
+      </article>
+
+      <article class="entry">
+        <h3>Dropbox</h3>
+        <span class="date">Summer 2025</span>
+        <p class="role">Software Engineering Intern</p>
+        <p class="desc">
+          I designed and deployed an internal AI agent using MCP and RAG to help engineers handle service incidents and severity mitigation.
+        </p>
+      </article>
+    </section>
+
+    <section aria-labelledby="research">
+      <h2 id="research">Research &amp; Projects</h2>
+
+      <article class="entry">
+        <h3>Freitas Research Group</h3>
+        <span class="date">2024–2026</span>
+        <p class="role">Undergraduate Researcher</p>
+        <p class="desc">
+          The Freitas Research Group is a computational materials science lab at MIT. I researched and developed equivariant graph neural networks for structural classification in atomistic simulations.
+        </p>
+      </article>
+
+      <article class="entry">
+        <h3><a href="https://github.com/A1exL1ang/Superultra" target="_blank" rel="noopener noreferrer">Superultra</a></h3>
+        <span class="date">2022–2024</span>
+        <p class="desc">
+          Superultra is a C++ UCI chess engine using alpha-beta search, pruning and reduction techniques, and NNUE evaluation, along with a custom C++ NNUE trainer. It peaked in the top 30 on CCRL (40/15) and was invited to TCEC.
+        </p>
+      </article>
+    </section>
+
+    <section class="compact" aria-labelledby="awards">
+      <h2 id="awards">Awards</h2>
+
+      <article class="entry">
+        <h3>HackMIT</h3>
+        <span class="date">2025</span>
+        <p class="desc">Second place overall</p>
+      </article>
+
+      <article class="entry">
+        <h3><a href="https://usaco.org/index.php?page=finalists23" target="_blank" rel="noopener noreferrer">USACO Finalist</a></h3>
+        <span class="date">2023</span>
+        <p class="desc">Top 26 precollege algorithmic problem solvers in the US</p>
+      </article>
+    </section>
   </main>
 </body>
 </html>
